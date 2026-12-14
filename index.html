@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ăn mòn kim loại và dãy hoạt động hóa học</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: 'Baloo 2', 'Segoe UI', sans-serif; margin: 0; padding: 36px 20px; min-height: 100vh; color: #f1f5f9;
+           background: #1c2733; background-image: radial-gradient(#27384a 2px, transparent 2px); background-size: 26px 26px; }
+    .wrap { max-width: 780px; margin: 0 auto; }
+
+    .head { display: flex; align-items: center; gap: 22px; margin-bottom: 28px; flex-wrap: wrap; }
+    .mascot-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; flex: none; }
+    .bubble { position: relative; background: #fff; color: #10181f; font-weight: 700; font-size: 13px; white-space: nowrap;
+              padding: 5px 12px; border: 3px solid #0f1720; border-radius: 14px; box-shadow: 3px 3px 0 #0f1720; }
+    .bubble::after { content: ''; position: absolute; left: 50%; bottom: -9px; width: 12px; height: 12px; background: #fff;
+                     border-right: 3px solid #0f1720; border-bottom: 3px solid #0f1720; transform: translateX(-50%) rotate(45deg); }
+    .mascot { width: 100px; animation: nhun 1.8s ease-in-out infinite; }
+    @keyframes nhun { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-8px) rotate(3deg); } }
+    h1 { margin: 0; font-size: 30px; font-weight: 800; text-transform: uppercase; line-height: 1.15; letter-spacing: .02em; }
+    .sub { display: inline-block; margin-top: 10px; background: #ffd166; color: #10181f; font-weight: 700; font-size: 15px;
+           padding: 3px 14px; border: 3px solid #0f1720; border-radius: 999px; box-shadow: 3px 3px 0 #0f1720; }
+    .intro { margin: 12px 0 0; font-size: 16px; color: #dbe6f0; font-weight: 500; max-width: 440px; line-height: 1.4; }
+
+    .box { background: #2b3d52; border: 3px solid #0f1720; border-radius: 20px; box-shadow: 6px 6px 0 #0f1720;
+           padding: 16px 20px; margin: 0 0 22px; }
+    .box h3 { display: inline-block; margin: 0 0 10px; background: #ffd166; color: #10181f; font-size: 14px; font-weight: 800;
+              text-transform: uppercase; letter-spacing: .04em; padding: 2px 14px; border: 3px solid #0f1720; border-radius: 999px; }
+    .box p { margin: 0 0 6px; color: #dbe6f0; font-size: 15px; font-weight: 500; }
+    .box ul { margin: 0; padding-left: 20px; color: #f1f5f9; font-size: 15px; line-height: 1.55; font-weight: 500; }
+    .box li::marker { color: #ffd166; }
+
+    .grid { display: grid; gap: 16px; }
+    a.card { display: flex; align-items: center; gap: 16px; text-decoration: none; color: inherit; background: #2b3d52;
+             border: 3px solid #0f1720; border-radius: 20px; padding: 13px 18px; box-shadow: 6px 6px 0 #0f1720;
+             cursor: pointer; transition: transform .18s ease, box-shadow .18s ease, background .18s ease; }
+    a.card:hover, a.card:focus-visible { transform: translateY(-4px); background: #35506b;
+             box-shadow: 8px 10px 0 #0f1720, 0 0 24px rgba(255,209,102,.28); outline: none; }
+    a.card:active { transform: translateY(1px); box-shadow: 3px 3px 0 #0f1720; }
+    .icon { flex: none; width: 60px; height: 60px; border: 3px solid #0f1720; border-radius: 50%; display: grid; place-items: center; font-size: 29px; }
+    .c1 .icon { background: #ffb26b; } .c2 .icon { background: #7fc8f8; } .c3 .icon { background: #ffd166; } .c4 .icon { background: #c9b6ff; }
+    .num { display: inline-block; font-size: 12px; font-weight: 700; background: #0f1720; color: #9fd0f5; padding: 1px 10px; border-radius: 999px; letter-spacing: .06em; }
+    .card h2 { margin: 5px 0 1px; font-size: 21px; font-weight: 800; text-transform: uppercase; letter-spacing: .02em; }
+    .card p { margin: 0; color: #dbe6f0; font-size: 15px; font-style: italic; font-weight: 500; }
+    .arrow { margin-left: auto; flex: none; width: 42px; height: 42px; display: grid; place-items: center;
+             background: #1c2733; color: #ffd166; font-size: 22px; font-weight: 800;
+             border: 3px solid #0f1720; border-radius: 50%; transition: transform .18s ease, background .18s ease, color .18s ease; }
+    a.card:hover .arrow, a.card:focus-visible .arrow { background: #ffd166; color: #10181f; transform: translateX(5px); }
+
+    .hint { text-align: center; margin: 26px 0 0; color: #9fb1c3; font-size: 15px; font-weight: 500; }
+    .source { margin-top: 24px; padding-top: 14px; border-top: 2px dashed #3a5068; color: #9fb1c3; font-size: 13.5px; line-height: 1.55; }
+    .source b { color: #cfdbe6; }
+    @media (prefers-reduced-motion: reduce) { .mascot { animation: none; } a.card, .arrow { transition: none; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <div class="mascot-wrap">
+        <div class="bubble">Chào bạn, cùng khám phá nhé!</div>
+        <svg class="mascot" viewBox="0 0 120 170" aria-hidden="true">
+          <rect x="15" y="8" width="90" height="20" rx="8" fill="#aab4be" stroke="#0f1720" stroke-width="4"/>
+          <rect x="30" y="26" width="60" height="100" fill="#c3ccd5" stroke="#0f1720" stroke-width="4"/>
+          <path d="M30 126 L60 160 L90 126 Z" fill="#c3ccd5" stroke="#0f1720" stroke-width="4" stroke-linejoin="round"/>
+          <circle cx="46" cy="62" r="10" fill="#fff" stroke="#0f1720" stroke-width="3"/>
+          <circle cx="74" cy="62" r="10" fill="#fff" stroke="#0f1720" stroke-width="3"/>
+          <circle cx="48" cy="64" r="4.5" fill="#0f1720"/><circle cx="76" cy="64" r="4.5" fill="#0f1720"/>
+          <path d="M45 86 Q60 102 75 86" fill="none" stroke="#0f1720" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="37" cy="84" r="5" fill="#e8873a"/><circle cx="83" cy="84" r="5" fill="#e8873a"/>
+          <circle cx="88" cy="18" r="4" fill="#e8873a"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Ăn mòn kim loại<br>và dãy hoạt động hóa học</h1>
+        <span class="sub">Hóa học 9</span>
+        <p class="intro">Từ hiện tượng gỉ sét đến dãy hoạt động hóa học</p>
+      </div>
+    </div>
+
+    <div class="box">
+      <h3>Mục tiêu học tập</h3>
+      <p>Sau khi khám phá bốn mô phỏng, em có thể:</p>
+      <ul>
+        <li>Giải thích vì sao sắt bị gỉ và những điều kiện làm sắt gỉ nhanh hơn.</li>
+        <li>Nêu và so sánh các biện pháp chống gỉ (sơn, bôi dầu mỡ, mạ kẽm).</li>
+        <li>Sắp xếp thứ tự hoạt động hóa học của một số kim loại qua phản ứng với nước, axit và dung dịch muối.</li>
+        <li>Dùng dãy hoạt động hóa học để dự đoán kim loại nào bị ăn mòn khi hai kim loại tiếp xúc nhau.</li>
+      </ul>
+    </div>
+
+    <div class="grid">
+      <a class="card c1" href="dieu-kien-gi/">
+        <div class="icon">🔩</div>
+        <div><span class="num">MÔ PHỎNG 1</span><h2>Điều kiện gỉ</h2><p>Thay đổi O₂, H₂O, muối, nhiệt độ, thời gian.</p></div>
+        <div class="arrow">→</div>
+      </a>
+      <a class="card c2" href="chong-gi/">
+        <div class="icon">🛡️</div>
+        <div><span class="num">MÔ PHỎNG 2</span><h2>Chống gỉ</h2><p>Chọn sơn, dầu mỡ, mạ kẽm, độ dày lớp phủ, vết xước.</p></div>
+        <div class="arrow">→</div>
+      </a>
+      <a class="card c3" href="day-hoat-dong/">
+        <div class="icon">🧪</div>
+        <div><span class="num">MÔ PHỎNG 3</span><h2>Dãy hoạt động hóa học</h2><p>Cho kim loại vào nước, axit, dung dịch muối, rồi tự xếp dãy hoạt động hóa học.</p></div>
+        <div class="arrow">→</div>
+      </a>
+      <a class="card c4" href="co-che-dien-hoa/">
+        <div class="icon">⚡</div>
+        <div><span class="num">MÔ PHỎNG 4</span><h2>Cơ chế điện hóa</h2><p>Hai kim loại tiếp xúc, anot và catot, dòng electron.</p></div>
+        <div class="arrow">→</div>
+      </a>
+    </div>
+
+    <p class="hint">Chọn một mô phỏng để bắt đầu khám phá</p>
+
+    <div class="source">
+      <b>Nguồn tham khảo:</b> Sách giáo khoa Khoa học tự nhiên 9, bộ Kết nối tri thức với cuộc sống (NXB Giáo dục Việt Nam), Bài 19. Dãy hoạt động hóa học, trang 92.<br>
+      <b>Lưu ý:</b> Số liệu trong các mô phỏng mang tính tương đối, dùng để so sánh các điều kiện, chưa phải số đo thực nghiệm. Phần thế điện cực và định luật Faraday ở mô phỏng 4 là kiến thức mở rộng.
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cơ chế điện hóa</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="back" href="../">TRANG CHỦ</a>
+  <h1>Cơ chế ăn mòn điện hóa</h1>
+  <div class="layout">
+    <canvas id="canvas" width="520" height="510"></canvas>
+    <div class="panel">
+      <label>Kim loại thứ nhất (bên trái)</label>
+      <select id="kl1">
+        <option value="Mg">Magiê (Mg)</option>
+        <option value="Al">Nhôm (Al)</option>
+        <option value="Zn">Kẽm (Zn)</option>
+        <option value="Fe" selected>Sắt (Fe)</option>
+        <option value="Cu">Đồng (Cu)</option>
+        <option value="Ag">Bạc (Ag)</option>
+      </select>
+
+      <label>Kim loại thứ hai (bên phải)</label>
+      <select id="kl2">
+        <option value="Mg">Magiê (Mg)</option>
+        <option value="Al">Nhôm (Al)</option>
+        <option value="Zn" selected>Kẽm (Zn)</option>
+        <option value="Fe">Sắt (Fe)</option>
+        <option value="Cu">Đồng (Cu)</option>
+        <option value="Ag">Bạc (Ag)</option>
+      </select>
+
+      <label>Nồng độ muối: <span id="muoiVal">10</span> g/L</label>
+      <input type="range" id="muoi" min="1" max="35" value="10">
+
+      <label>Thời gian: <span id="gioVal">10</span> giờ</label>
+      <input type="range" id="gio" min="0" max="100" value="10">
+
+      <div class="btns">
+        <button class="btn play" id="btnPlay">▶ Chạy</button>
+        <button class="btn reset" id="btnReset">Đặt lại</button>
+        <button class="btn help" id="btnHD">Hướng dẫn</button>
+      </div>
+      <div class="guide" id="guide">
+        <ul>
+          <li><b>Hai kim loại:</b> kim loại đứng trước trong dãy hoạt động hóa học là anot, bị ăn mòn; kim loại còn lại là catot, được bảo vệ.</li>
+          <li><b>Nồng độ muối:</b> muối nhiều thì dung dịch dẫn điện tốt, dòng electron mạnh hơn.</li>
+          <li><b>Thời gian:</b> càng lâu, anot tan càng nhiều (điện cực bên anot nhỏ dần).</li>
+        </ul>
+      </div>
+
+      <h3 class="sec">Kết quả mô phỏng</h3>
+      <div class="res">
+        <div class="cell"><span class="k">Anot (bị ăn mòn)</span><span class="val"><b id="anot"></b></span></div>
+        <div class="cell"><span class="k">Catot (được bảo vệ)</span><span class="val"><b id="catot"></b></span></div>
+        <div class="cell"><span class="k">Cường độ dòng</span><span class="val"><b id="cuongDo"></b><small>mA</small></span></div>
+        <div class="cell"><span class="k">Khối lượng anot tan</span><span class="val"><b id="khoiLuong"></b><small>mg</small></span></div>
+      </div>
+      <p class="note">Số liệu mang tính tương đối. Thế điện cực và định luật Faraday là phần mở rộng ngoài chương trình Hóa 9.</p>
+
+      <h3 class="sec">Nhận xét</h3>
+      <p id="conclusion"></p>
+
+      <h3 class="sec">Câu hỏi khám phá</h3>
+      <div class="question">
+        <p>Vì sao khi nối sắt với kẽm thì sắt được bảo vệ, còn nối sắt với đồng thì sắt lại bị ăn mòn nhanh hơn?</p>
+        <details>
+          <summary>Xem gợi ý</summary>
+          <p>Chọn cặp Fe–Zn, rồi Fe–Cu và xem kim loại nào là anot. So sánh vị trí của chúng trong dãy hoạt động hóa học.</p>
+        </details>
+        <details>
+          <summary>Xem đáp án</summary>
+          <p>Kim loại hoạt động hơn (đứng trước) nhường electron và bị ăn mòn. Kẽm hoạt động hơn sắt nên kẽm bị ăn mòn, sắt được bảo vệ. Sắt hoạt động hơn đồng nên khi nối với đồng, sắt bị ăn mòn nhanh hơn.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

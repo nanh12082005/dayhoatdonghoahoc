@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dãy hoạt động hóa học</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="back" href="../">TRANG CHỦ</a>
+  <h1>Dãy hoạt động hóa học: thí nghiệm ảo</h1>
+  <div class="layout">
+    <canvas id="canvas" width="520" height="500"></canvas>
+    <div class="panel">
+      <h3 class="sec">Bước 1: Khảo sát phản ứng</h3>
+
+      <label>Thanh kim loại</label>
+      <select id="kl">
+        <option value="Na">Natri (Na)</option>
+        <option value="Ca">Canxi (Ca)</option>
+        <option value="Mg">Magiê (Mg)</option>
+        <option value="Al">Nhôm (Al)</option>
+        <option value="Zn" selected>Kẽm (Zn)</option>
+        <option value="Fe">Sắt (Fe)</option>
+        <option value="Cu">Đồng (Cu)</option>
+        <option value="Ag">Bạc (Ag)</option>
+      </select>
+
+      <label>Dung dịch</label>
+      <select id="dd">
+        <option value="H2O">Nước</option>
+        <option value="HCl" selected>Axit HCl loãng</option>
+        <option value="Al2SO43">Muối Al₂(SO₄)₃</option>
+        <option value="ZnSO4">Muối ZnSO₄</option>
+        <option value="FeSO4">Muối FeSO₄</option>
+        <option value="CuSO4">Muối CuSO₄</option>
+        <option value="AgNO3">Muối AgNO₃</option>
+      </select>
+
+      <label>Nồng độ dung dịch: <span id="ndVal">10</span> %</label>
+      <input type="range" id="nd" min="1" max="20" value="10">
+
+      <label>Thời gian: <span id="phVal">10</span> phút</label>
+      <input type="range" id="ph" min="0" max="30" value="10">
+
+      <div class="btns">
+        <button class="btn play" id="btnPlay">▶ Chạy</button>
+        <button class="btn reset" id="btnReset">Đặt lại</button>
+        <button class="btn help" id="btnHD">Hướng dẫn</button>
+      </div>
+      <div class="guide" id="guide">
+        <ul>
+          <li><b>Bước 1:</b> chọn kim loại và dung dịch, ghi có phản ứng hay không. Nên thử nhiều cặp.</li>
+          <li><b>Nồng độ:</b> nồng độ lớn thì phản ứng nhanh hơn (không áp dụng với nước).</li>
+          <li><b>Thời gian:</b> càng lâu, kim loại tan càng nhiều (giả sử thanh nặng 100 mg).</li>
+          <li><b>Bước 2:</b> dùng kết quả ở Bước 1 để xếp các kim loại và H thành dãy hoạt động hóa học.</li>
+        </ul>
+      </div>
+
+      <h3 class="sec">Dự đoán trước khi xem kết quả</h3>
+      <div class="btns">
+        <button class="btn help" id="duCo">Có phản ứng</button>
+        <button class="btn reset" id="duKhong">Không phản ứng</button>
+      </div>
+      <p class="note" id="duKq"></p>
+
+      <h3 class="sec">Kết quả mô phỏng</h3>
+      <div class="res">
+        <div class="cell"><span class="k">Phản ứng</span><span class="val"><b class="txt" id="xay"></b></span></div>
+        <div class="cell"><span class="k">Tiến độ phản ứng</span><span class="val"><b id="tienDo"></b><small>%</small></span></div>
+        <div class="cell"><span class="k">Kim loại tan</span><span class="val"><b id="tan"></b><small>mg</small></span></div>
+        <div class="cell"><span class="k">Tốc độ phản ứng</span><span class="val"><b id="toc"></b><small>tương đối</small></span></div>
+      </div>
+      <p class="note">Số liệu mang tính tương đối, dùng để so sánh các điều kiện, chưa phải số đo thực nghiệm.</p>
+
+      <h3 class="sec">Nhận xét</h3>
+      <p id="conclusion"></p>
+
+      <h3 class="sec">Phương trình</h3>
+      <p class="eq" id="eq"></p>
+    </div>
+  </div>
+
+  <section class="xep">
+    <h2>Bước 2: Xây dựng dãy hoạt động hóa học</h2>
+    <p>Dựa vào kết quả Bước 1, bấm lần lượt từng kim loại từ <b>hoạt động mạnh nhất</b> đến <b>yếu nhất</b>. Hydrogen (H) cũng nằm trong dãy. Bấm vào ô đã xếp để bỏ ra.</p>
+    <div class="chips" id="pool"></div>
+    <div class="slots" id="slots"></div>
+    <div class="btns">
+      <button class="btn play" id="xepKT">Kiểm tra</button>
+      <button class="btn help" id="xepGY">Gợi ý</button>
+      <button class="btn reset" id="xepXoa">Xếp lại</button>
+    </div>
+    <p class="fb" id="xepFb"></p>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

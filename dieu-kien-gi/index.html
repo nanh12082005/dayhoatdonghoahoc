@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mô phỏng gỉ sét</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="back" href="../">TRANG CHỦ</a>
+  <h1>Gỉ sét: thay đổi điều kiện, xem kết quả</h1>
+  <div class="layout">
+    <canvas id="canvas" width="520" height="520"></canvas>
+    <div class="panel">
+      <label><input type="checkbox" id="o2" checked> Có oxy (O₂)</label>
+      <label><input type="checkbox" id="h2o" checked> Có nước (H₂O)</label>
+
+      <label>Muối: <span id="saltVal">0</span> g/L</label>
+      <input type="range" id="salt" min="0" max="35" value="0">
+
+      <label>Nhiệt độ: <span id="tempVal">25</span> °C</label>
+      <input type="range" id="temp" min="5" max="60" value="25">
+
+      <label>Thời gian: <span id="dayVal">15</span> ngày</label>
+      <input type="range" id="day" min="0" max="30" value="15">
+
+      <div class="btns">
+        <button class="btn play" id="btnPlay">▶ Chạy</button>
+        <button class="btn reset" id="btnReset">Đặt lại</button>
+        <button class="btn help" id="btnHD">Hướng dẫn</button>
+      </div>
+      <div class="guide" id="guide">
+        <ul>
+          <li><b>O₂, H₂O:</b> sắt chỉ gỉ khi có đủ cả hai.</li>
+          <li><b>Muối:</b> làm nước dẫn điện tốt hơn nên gỉ nhanh hơn.</li>
+          <li><b>Nhiệt độ:</b> nhiệt độ cao làm phản ứng xảy ra nhanh hơn.</li>
+          <li><b>Thời gian:</b> càng lâu, lượng gỉ càng nhiều.</li>
+        </ul>
+      </div>
+
+      <h3 class="sec">Kết quả mô phỏng</h3>
+      <div class="res">
+        <div class="cell"><span class="k">Tốc độ ăn mòn</span><span class="val"><b id="rate"></b><small>mg/ngày</small></span></div>
+        <div class="cell"><span class="k">Khối lượng gỉ</span><span class="val"><b id="mass"></b><small>mg</small></span></div>
+        <div class="cell"><span class="k">Bề mặt bị gỉ</span><span class="val"><b id="pct"></b><small>%</small></span></div>
+        <div class="cell"><span class="k">Mức độ</span><span class="val"><b class="txt" id="lvl"></b></span></div>
+      </div>
+      <p class="note">Số liệu mang tính tương đối, dùng để so sánh các điều kiện, chưa phải số đo thực nghiệm.</p>
+
+      <h3 class="sec">Nhận xét</h3>
+      <p id="conclusion"></p>
+
+      <h3 class="sec">Câu hỏi khám phá</h3>
+      <div class="question">
+        <p>Theo em, nếu bỏ oxy hoặc bỏ nước thì sắt có bị gỉ không? Vì sao? Hãy thử bằng mô phỏng rồi rút ra kết luận.</p>
+        <details>
+          <summary>Xem gợi ý</summary>
+          <p>Lần lượt bỏ tick O₂, rồi bỏ tick H₂O. Quan sát tốc độ ăn mòn và vết gỉ trên đinh.</p>
+        </details>
+        <details>
+          <summary>Xem đáp án</summary>
+          <p>Không. Sắt chỉ gỉ khi tiếp xúc đồng thời với O₂ và H₂O. Thiếu oxy thì không có quá trình khử ở catot, thiếu nước thì không có chất điện li để ion di chuyển.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

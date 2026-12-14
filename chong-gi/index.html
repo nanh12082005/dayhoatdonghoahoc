@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mô phỏng chống gỉ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="back" href="../">TRANG CHỦ</a>
+  <h1>Chống gỉ: chọn lớp phủ, xem kết quả</h1>
+  <div class="layout">
+    <canvas id="canvas" width="520" height="520"></canvas>
+    <div class="panel">
+      <label>Biện pháp chống gỉ</label>
+      <select id="bienPhap">
+        <option value="none">Không có</option>
+        <option value="son">Sơn</option>
+        <option value="dau">Bôi dầu mỡ</option>
+        <option value="kem">Mạ kẽm</option>
+      </select>
+
+      <label>Độ dày lớp phủ: <span id="dayVal">50</span> µm</label>
+      <input type="range" id="dayPhu" min="0" max="100" value="50">
+
+      <label>Số vết xước: <span id="xuocVal">0</span></label>
+      <input type="range" id="xuoc" min="0" max="4" value="0">
+
+      <label>Thời gian: <span id="ngayVal">15</span> ngày</label>
+      <input type="range" id="ngay" min="0" max="30" value="15">
+
+      <div class="btns">
+        <button class="btn play" id="btnPlay">▶ Chạy</button>
+        <button class="btn reset" id="btnReset">Đặt lại</button>
+        <button class="btn help" id="btnHD">Hướng dẫn</button>
+      </div>
+      <div class="guide" id="guide">
+        <ul>
+          <li><b>Biện pháp:</b> sơn, dầu mỡ che chắn sắt khỏi O₂ và H₂O; mạ kẽm vừa che chắn vừa bảo vệ điện hóa.</li>
+          <li><b>Độ dày:</b> lớp phủ càng dày càng bảo vệ tốt.</li>
+          <li><b>Vết xước:</b> làm lộ sắt ra ngoài, lớp phủ mất tác dụng ở chỗ xước.</li>
+          <li><b>Thời gian:</b> càng lâu, lượng gỉ càng nhiều.</li>
+        </ul>
+      </div>
+
+      <h3 class="sec">Kết quả mô phỏng</h3>
+      <div class="res">
+        <div class="cell"><span class="k">Mức bảo vệ</span><span class="val"><b id="bv"></b><small>%</small></span></div>
+        <div class="cell"><span class="k">Tốc độ ăn mòn</span><span class="val"><b id="rate"></b><small>mg/ngày</small></span></div>
+        <div class="cell"><span class="k">Khối lượng gỉ</span><span class="val"><b id="mass"></b><small>mg</small></span></div>
+        <div class="cell"><span class="k">Bề mặt bị gỉ</span><span class="val"><b id="pct"></b><small>%</small></span></div>
+      </div>
+      <p class="note">Số liệu mang tính tương đối, dùng để so sánh các điều kiện, chưa phải số đo thực nghiệm.</p>
+
+      <h3 class="sec">Nhận xét</h3>
+      <p id="conclusion"></p>
+
+      <h3 class="sec">Câu hỏi khám phá</h3>
+      <div class="question">
+        <p>Theo em, khi lớp phủ bảo vệ bị trầy xước, khả năng chống gỉ của kim loại thay đổi như thế nào?</p>
+        <details>
+          <summary>Xem gợi ý</summary>
+          <p>Chọn sơn rồi tăng số vết xước lên 4. Sau đó chọn mạ kẽm và làm lại. Lớp nào vẫn bảo vệ được sắt? Vì sao?</p>
+        </details>
+        <details>
+          <summary>Xem đáp án</summary>
+          <p>Với sơn hoặc dầu mỡ, chỗ xước làm lộ sắt ra O₂ và H₂O nên khả năng chống gỉ giảm, gỉ bắt đầu từ chỗ xước. Với mạ kẽm, kẽm hoạt động hơn sắt nên bị ăn mòn thay, sắt vẫn được bảo vệ dù bị xước.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
